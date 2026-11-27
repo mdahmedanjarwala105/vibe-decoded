@@ -1,5 +1,5 @@
 {
-  "name": "learn-codebase",
+  "name": "vibe-decoded",
   "owner": {
     "name": "Mohammed Ahmed Anjarwala",
     "url": "https://github.com/mdahmedanjarwala105"
@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "name": "learn-codebase",
+      "name": "vibe-decoded",
       "source": "./",
       "description": "Learn the project you vibe-coded with AI, chapter by chapter, with real code, real runs and interview prep.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "learning"
     }
   ]

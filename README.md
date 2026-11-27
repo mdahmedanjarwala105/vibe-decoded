@@ -1,10 +1,12 @@
-# learn-codebase
+# vibe-decoded
+
+> *Decode the code you vibed.*
 
 **A Claude Code skill that teaches you the project you vibe-coded, so you can explain it in an interview as if you built every line yourself.**
 
 You built something real with an AI assistant. It works. But if an interviewer asked *"walk me through the architecture"*, *"why did you choose X?"* or *"tell me about a bug you fixed"*, could you answer?
 
-`learn-codebase` turns Claude into a patient senior engineer who reads **your** repository and teaches it back to you, chapter by chapter, in the order you'd build it from scratch.
+`vibe-decoded` turns Claude into a patient senior engineer who reads **your** repository and teaches it back to you, chapter by chapter, in the order you'd build it from scratch.
 
 ## What it does
 
@@ -26,8 +28,8 @@ Progress is saved in a `.learn/` folder in your project (it asks first), so you 
 In Claude Code:
 
 ```
-/plugin marketplace add mdahmedanjarwala105/learn-codebase
-/plugin install learn-codebase@learn-codebase
+/plugin marketplace add mdahmedanjarwala105/vibe-decoded
+/plugin install vibe-decoded@vibe-decoded
 ```
 
 Restart Claude Code if the skill doesn't show up straight away.
@@ -35,14 +37,14 @@ Restart Claude Code if the skill doesn't show up straight away.
 ### Option 2: Copy the skill by hand
 
 ```bash
-git clone https://github.com/mdahmedanjarwala105/learn-codebase
+git clone https://github.com/mdahmedanjarwala105/vibe-decoded
 mkdir -p ~/.claude/skills
-cp -R learn-codebase/skills/learn-codebase ~/.claude/skills/
+cp -R vibe-decoded/skills/vibe-decoded ~/.claude/skills/
 ```
 
 ### Option 3: Claude.ai / Claude desktop app
 
-Zip the `skills/learn-codebase` folder and upload it under **Settings → Capabilities → Skills**. Claude can only run experiments where it has a code-execution environment with your project in it, so Claude Code is the best fit.
+Zip the `skills/vibe-decoded` folder and upload it under **Settings → Capabilities → Skills**. Claude can only run experiments where it has a code-execution environment with your project in it, so Claude Code is the best fit.
 
 ## Use
 
@@ -50,15 +52,15 @@ Open Claude Code **inside the project you want to learn** and run:
 
 | Command | What happens |
 |---|---|
-| `/learn-codebase` | First time: reads the repo and builds your syllabus. Later: continues where you left off |
-| `/learn-codebase next` | Teaches the next chapter |
-| `/learn-codebase chapter 4` | Jumps to a chapter |
-| `/learn-codebase explain <concept>` | A short, beginner-level answer grounded in your code |
-| `/learn-codebase interview` | Mock interview: one question at a time, with feedback and a stronger model answer |
-| `/learn-codebase stories` | Bug and challenge stories from your git history, in STAR form |
-| `/learn-codebase quiz` | Five mixed questions on what you've covered |
-| `/learn-codebase course` | Builds `.learn/course.html`, the whole course on one page with progress tracking |
-| `/learn-codebase status` | Shows your syllabus with progress |
+| `/vibe-decoded` | First time: reads the repo and builds your syllabus. Later: continues where you left off |
+| `/vibe-decoded next` | Teaches the next chapter |
+| `/vibe-decoded chapter 4` | Jumps to a chapter |
+| `/vibe-decoded explain <concept>` | A short, beginner-level answer grounded in your code |
+| `/vibe-decoded interview` | Mock interview: one question at a time, with feedback and a stronger model answer |
+| `/vibe-decoded stories` | Bug and challenge stories from your git history, in STAR form |
+| `/vibe-decoded quiz` | Five mixed questions on what you've covered |
+| `/vibe-decoded course` | Builds `.learn/course.html`, the whole course on one page with progress tracking |
+| `/vibe-decoded status` | Shows your syllabus with progress |
 
 You don't have to use the commands. Saying *"teach me this project"* or *"help me explain this codebase in interviews"* also works.
 
@@ -94,7 +96,7 @@ Every chapter follows the same 8 steps:
 .claude-plugin/
   plugin.json          plugin manifest
   marketplace.json     makes this repo installable as a marketplace
-skills/learn-codebase/
+skills/vibe-decoded/
   SKILL.md             the workflow and rules
   references/          chapter template, experiment patterns, interview prep, course page
   assets/              course page HTML template
