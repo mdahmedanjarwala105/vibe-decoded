@@ -1,0 +1,13 @@
+{
+  "name": "learn-codebase",
+  "version": "1.0.0",
+  "description": "Learn the project you vibe-coded with AI, chapter by chapter in build order, with real code, real runs and interview prep, until you can explain it as if you built it yourself.",
+  "author": {
+    "name": "Mohammed Ahmed Anjarwala",
+    "url": "https://github.com/mdahmedanjarwala105"
+  },
+  "homepage": "https://github.com/mdahmedanjarwala105/learn-codebase",
+  "repository": "https://github.com/mdahmedanjarwala105/learn-codebase",
+  "license": "MIT",
+  "keywords": ["learning", "education", "interview-prep", "onboarding", "codebase", "vibe-coding", "beginner"]
+}

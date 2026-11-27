@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PROJECT_NAME}}: learn your project</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e4e1d9;
+    --accent: #2f6f5e; --accent-soft: #e3efe9; --code-bg: #f2f0ea; --note: #fff6dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --fg: #ecebe6; --muted: #a09e97; --line: #2e2d29;
+      --accent: #7cc4ab; --accent-soft: #1f2d28; --code-bg: #201f1c; --note: #2b2616;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px;
+    border-right: 1px solid var(--line); }
+  nav h1 { font-size: 15px; margin: 0 0 4px; }
+  nav .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .progress-label { font-size: 12px; color: var(--muted); margin: 6px 0 18px; }
+  nav ol { list-style: none; padding: 0; margin: 0; }
+  nav li { margin: 2px 0; }
+  nav a { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 6px;
+    color: var(--fg); text-decoration: none; font-size: 14px; }
+  nav a:hover { background: var(--accent-soft); }
+  nav a .num { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 22px; }
+  nav a.done { color: var(--muted); }
+  nav a.done .num::before { content: "✓ "; color: var(--accent); }
+  main { padding: 40px clamp(18px, 5vw, 64px) 120px; max-width: 860px; }
+  .chapter { padding-bottom: 48px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .chapter h2 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
+  .chapter .goal { color: var(--muted); margin: 0 0 24px; }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  .plain, .oneliner { padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .plain { background: var(--accent-soft); }
+  .oneliner { background: var(--note); }
+  figure { margin: 14px 0; }
+  figcaption { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-bottom: 4px; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg);
+    padding: 1px 4px; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  label.mark { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; padding: 8px 14px;
+    border: 1px solid var(--accent); border-radius: 999px; cursor: pointer; font-size: 14px; }
+  label.mark input { accent-color: var(--accent); }
+  dl dt { font-weight: 600; margin-top: 10px; }
+  dl dd { margin: 2px 0 0 0; color: var(--fg); }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <h1>{{PROJECT_NAME}}</h1>
+    <div class="sub">{{SUBTITLE}}</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="progress-label" id="bar-label">0 of 0 chapters done</div>
+    <ol id="toc"></ol>
+  </nav>
+  <main>
+
+    <!--
+      One <section class="chapter"> per chapter. Keep ids as ch-00, ch-01, …
+      The table of contents and progress bar are built from these sections.
+
+    <section class="chapter" id="ch-00" data-title="The problem">
+      <h2>00 · The problem</h2>
+      <p class="goal">One-sentence goal of this chapter.</p>
+
+      <h3>The problem</h3>
+      <p>…</p>
+
+      <h3>In plain words</h3>
+      <div class="plain"><strong>In plain words:</strong> …<br><strong>Analogy:</strong> …</div>
+
+      <h3>The real code</h3>
+      <figure>
+        <figcaption>path/to/file.py:40-62</figcaption>
+        <pre><code>escaped code here</code></pre>
+      </figure>
+      <p>Explanation…</p>
+
+      <h3>Run it</h3>
+      <pre><code>$ the command</code></pre>
+      <pre><code>the real output</code></pre>
+      <p>What the output means…</p>
+
+      <h3>Why this design</h3>
+      <p>…</p>
+
+      <h3>Limitations</h3>
+      <ul><li>…</li></ul>
+
+      <div class="oneliner"><strong>Interview one-liner:</strong> “…”</div>
+
+      <h3>Check yourself</h3>
+      <details><summary>Q1. …</summary><p>Answer…</p></details>
+      <details><summary>Q2. …</summary><p>Answer…</p></details>
+    </section>
+    -->
+
+    {{CHAPTERS}}
+
+    <section class="chapter" id="glossary" data-title="Glossary" data-noprogress>
+      <h2>Glossary</h2>
+      <dl>
+        {{GLOSSARY}}
+        <!-- <dt>Term</dt><dd>Plain-words definition.</dd> -->
+      </dl>
+    </section>
+
+  </main>
+</div>
+<script>
+  const STORAGE_KEY = "learn-{{REPO_SLUG}}";
+  const done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+  const sections = [...document.querySelectorAll("section.chapter")];
+  const tracked = sections.filter(s => !s.hasAttribute("data-noprogress"));
+  const toc = document.getElementById("toc");
+
+  sections.forEach(sec => {
+    const h2 = sec.querySelector("h2");
+    const m = (h2 ? h2.textContent : sec.id).match(/^(\d+)\s*·\s*(.*)$/);
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.dataset.id = sec.id;
+    a.innerHTML = `<span class="num">${m ? m[1] : ""}</span><span></span>`;
+    a.lastChild.textContent = m ? m[2] : (sec.dataset.title || sec.id);
+    li.appendChild(a); toc.appendChild(li);
+
+    if (!sec.hasAttribute("data-noprogress")) {
+      const label = document.createElement("label");
+      label.className = "mark";
+      label.innerHTML = `<input type="checkbox"> I understand this chapter`;
+      const box = label.querySelector("input");
+      box.checked = done.has(sec.id);
+      box.addEventListener("change", () => {
+        box.checked ? done.add(sec.id) : done.delete(sec.id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+        render();
+      });
+      sec.appendChild(label);
+    }
+  });
+
+  function render() {
+    const n = tracked.filter(s => done.has(s.id)).length;
+    document.getElementById("bar").style.width = tracked.length ? (100 * n / tracked.length) + "%" : "0";
+    document.getElementById("bar-label").textContent = `${n} of ${tracked.length} chapters done`;
+    toc.querySelectorAll("a").forEach(a => a.classList.toggle("done", done.has(a.dataset.id)));
+  }
+  render();
+</script>
+</body>
+</html>

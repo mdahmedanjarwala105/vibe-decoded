@@ -1,0 +1,19 @@
+{
+  "name": "learn-codebase",
+  "owner": {
+    "name": "Mohammed Ahmed Anjarwala",
+    "url": "https://github.com/mdahmedanjarwala105"
+  },
+  "metadata": {
+    "description": "A Claude Code skill that teaches you the project you vibe-coded, so you can explain it in interviews."
+  },
+  "plugins": [
+    {
+      "name": "learn-codebase",
+      "source": "./",
+      "description": "Learn the project you vibe-coded with AI, chapter by chapter, with real code, real runs and interview prep.",
+      "version": "1.0.0",
+      "category": "learning"
+    }
+  ]
+}
